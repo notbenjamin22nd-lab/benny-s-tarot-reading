@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" class=""><head><script>window.livecodes = window.livecodes || {};</script><title>BENNY TAROT READING</title><meta name="title" content="BENNY TAROT READING"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="stylesheet" href="./style.css"><script src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" async=""></script><script type="importmap">{
+  "imports": {}
+}</script></head><body><div class="retro-vibe-box">
+  <div class="vibe-hardware">
+    
+    <!-- Top System Line -->
+    <div class="vibe-top-line">
+      <span>BENNY'S_TAROT_READING</span>
+    </div>
+
+    <!-- Green LCD Matrix CRT Screen -->
+    <div class="vibe-lcd">
+      <div id="vibe-status-banner">READY FOR READING...</div>
+      
+      <!-- Interpretation Display -->
+      <div id="interp-zone" style="font-size: 10px; margin-top: 5px; color: #334433; font-style: italic; text-align: center;"></div>
+      
+      <div id="single-emoticon-zone">
+        <div id="wrapper-rotation">
+          <span id="target-face">✨</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Handheld Toy Hardware Instruction Label -->
+    <div class="retro-manual-stamp">
+      PULL 3 CARDS FOR PAST, PRESENT &amp; FUTURE
+    </div>
+
+    <!-- The One Button -->
+    <div class="button-wrapper">
+      <button class="macro-arcade-btn" onclick="drawTarotCard()"> DRAW CARD</button>
+    </div>
+
+  </div>
+</div>
+
+<style>
+.retro-vibe-box {
+  background: linear-gradient(135deg, #cc99ff, #440088);
+  border: 4px solid #fff;
+  border-radius: 20px;
+  padding: 15px;
+  width: 240px;
+  margin: 20px auto;
+  box-shadow: 0px 6px 0px #220044;
+  font-family: 'Courier New', monospace;
+  user-select: none;
+  text-align: center;
+}
+.vibe-hardware {
+  background: #111;
+  padding: 10px;
+  border-radius: 12px;
+  border: 2px inset #333;
+}
+.vibe-top-line {
+  color: #00ff00;
+  font-size: 10px;
+  font-weight: bold;
+  margin-bottom: 6px;
+  text-align: left;
+  letter-spacing: 1px;
+}
+.vibe-lcd {
+  background: #a3b899;
+  border: 3px inset #000;
+  border-radius: 6px;
+  height: 140px; /* Increased slightly to fit interpretation text */
+  padding: 8px;
+  overflow: hidden;
+  color: #112211;
+  font-weight: bold;
+  display: flex;
+  flex-direction: column;
+}
+#vibe-status-banner {
+  font-size: 8px;
+  border-bottom: 1px dashed #112211;
+  padding-bottom: 4px;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#single-emoticon-zone {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+#wrapper-rotation {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+#target-face {
+  font-size: 46px;
+  display: inline-block;
+  white-space: nowrap;
+}
+.retro-manual-stamp {
+  font-size: 8px;
+  color: #8a66cc;
+  text-transform: uppercase;
+  font-weight: bold;
+  margin-top: 10px;
+  border: 1px solid #332255;
+  padding: 4px;
+  border-radius: 4px;
+  background: #181226;
+}
+.vibe-bounce { animation: lcdBounce 0.4s ease-out; }
+.vibe-shake { animation: lcdShake 0.3s linear; }
+.vibe-spin { animation: lcdSpin 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+@keyframes lcdBounce {
+  0% { transform: translateY(0) scale(0.5); }
+  40% { transform: translateY(-22px) scale(1.35); }
+  70% { transform: translateY(5px) scale(0.85); }
+  100% { transform: translateY(0) scale(1); }
+}
+@keyframes lcdShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-12px); }
+  40%, 80% { transform: translateX(12px); }
+}
+@keyframes lcdSpin {
+  0% { transform: rotate(0deg) scale(0.2); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+.button-wrapper { margin-top: 10px; }
+.macro-arcade-btn {
+  width: 100%;
+  background: #ff00ff;
+  color: white;
+  border: 3px solid;
+  border-color: #ff99cc #550055 #550055 #ff99cc;
+  padding: 12px;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+  letter-spacing: 1px;
+  text-shadow: 1px 1px 0px #000;
+  box-shadow: 0px 4px 0px #550055;
+}
+.macro-arcade-btn:active {
+  border-color: #550055 #ff99cc #ff99cc #550055;
+  transform: translateY(3px);
+  box-shadow: 0px 1px 0px #550055;
+}
+</style>
+
+<script>
+let drawCount = 0;
+
+const tarotDeck = [
+  { name: "0. THE FOOL 🌀", emoji: "🤸", interp: ["New start", "Take leap", "Pure faith"] },
+  { name: "I. THE MAGICIAN ✨", emoji: "🧙", interp: ["Use your tools", "Manifest goals", "Power present"] },
+  { name: "II. HIGH PRIESTESS 👁️", emoji: "🧎‍♀️", interp: ["Trust intuition", "Secrets emerge", "Listen inward"] },
+  { name: "III. THE EMPRESS 👑", emoji: "👸", interp: ["Abundance arrives", "Nature heals", "Create beauty"] },
+  { name: "IV. THE EMPEROR 🏛️", emoji: "🤴", interp: ["Build structure", "Establish order", "Assert control"] },
+  { name: "V. THE HIEROPHANT 📜", emoji: "🏫", interp: ["Seek tradition", "Learn lessons", "Spiritual growth"] },
+  { name: "VI. THE LOVERS 💞", emoji: "👩‍❤️‍👨", interp: ["Choose connection", "Harmonious union", "Aligned values"] },
+  { name: "VII. THE CHARIOT 🏎️", emoji: "🐎", interp: ["Move forward", "Win victory", "Focus energy"] },
+  { name: "VIII. STRENGTH 🦁", emoji: "🦁", interp: ["Inner fortitude", "Gentle control", "Compassion wins"] },
+  { name: "IX. THE HERMIT 🕯️", emoji: "🚶", interp: ["Find solitude", "Seek wisdom", "Look within"] },
+  { name: "X. WHEEL OF FORTUNE 🎡", emoji: "🎰", interp: ["Cycles change", "Embrace luck", "Destiny shifts"] },
+  { name: "XI. JUSTICE ⚖️", emoji: "⚖️", interp: ["Seek balance", "Truth prevails", "Face consequences"] },
+  { name: "XII. THE HANGED MAN 🙃", emoji: "🙃", interp: ["Let go", "Shift view", "Pause now"] },
+  { name: "XIII. DEATH 💀", emoji: "💀", interp: ["Endings bloom", "Release past", "Major shift"] },
+  { name: "XIV. TEMPERANCE 🧪", emoji: "⚗️", interp: ["Find harmony", "Mix elements", "Stay patient"] },
+  { name: "XV. THE DEVIL 😈", emoji: "😈", interp: ["Break chains", "Face shadows", "Reclaim power"] },
+  { name: "XVI. THE TOWER ⚡", emoji: "🏰", interp: ["Sudden change", "Break structure", "Truth strikes"] },
+  { name: "XVII. THE STAR ⭐", emoji: "🌟", interp: ["Find hope", "Healing light", "Believe again"] },
+  { name: "XVIII. THE MOON 🌙", emoji: "🌙", interp: ["Trust instincts", "Navigate illusion", "Face fears"] },
+  { name: "XIX. THE SUN ☀️", emoji: "🌞", interp: ["Success bright", "Gain clarity", "Pure joy"] },
+  { name: "XX. JUDGEMENT 🔔", emoji: "📢", interp: ["Hear call", "Total renewal", "Own truth"] },
+  { name: "XXI. THE WORLD 🌍", emoji: "🪐", interp: ["Cycle complete", "Global success", "True wholeness"] }
+];
+
+const animations = ["vibe-bounce", "vibe-shake", "vibe-spin"];
+
+function drawTarotCard() {
+  drawCount++;
+  if (drawCount > 3) drawCount = 1; 
+  
+  const timelineLabel = drawCount === 1 ? "PAST: " : drawCount === 2 ? "PRESENT: " : "FUTURE: ";
+  const faceElement = document.getElementById('target-face');
+  const rotationWrapper = document.getElementById('wrapper-rotation');
+  const luckyCard = tarotDeck[Math.floor(Math.random() * tarotDeck.length)];
+  const interpretation = luckyCard.interp[Math.floor(Math.random() * luckyCard.interp.length)];
+  
+  const isReversed = Math.random() < 0.5;
+  const reverseTag = isReversed ? " (REV)" : "";
+
+  rotationWrapper.style.transform = isReversed ? "rotate(180deg)" : "rotate(0deg)";
+  document.getElementById('vibe-status-banner').innerText = timelineLabel + luckyCard.name + reverseTag;
+  document.getElementById('interp-zone').innerText = interpretation;
+  faceElement.innerText = luckyCard.emoji;
+  
+  faceElement.className = "";
+  void faceElement.offsetWidth;
+  faceElement.classList.add(animations[Math.floor(Math.random() * animations.length)]);
+}
+</script><script src="./script.js"></script></body></html>
